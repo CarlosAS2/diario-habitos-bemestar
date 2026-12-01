@@ -1,0 +1,929 @@
+/* ==========================================================================
+   VARIÁVEIS CSS — TEMA CLARO (PADRÃO) E TEMA ESCURO
+   ========================================================================== */
+:root {
+  --bg-pagina: #fff9f2;
+  --bg-card: #ffffff;
+  --bg-suave: #f8fafc;
+  --bg-input: #ffffff;
+  --texto-principal: #1e293b;
+  --texto-secundario: #475569;
+  --borda: #e2e8f0;
+  --sombra: 0 10px 25px rgba(30, 41, 59, 0.08);
+  --sombra-hover: 0 14px 30px rgba(30, 41, 59, 0.14);
+
+  /* Paleta vibrante dos 4 pilares */
+  --cor-primaria: #6c5ce7;
+  --cor-primaria-hover: #5849d6;
+  --cor-estudos: #f59e0b;
+  --cor-sono: #8b5cf6;
+  --cor-agua: #06b6d4;
+  --cor-exercicio: #10b981;
+  --cor-streak: #f43f5e;
+  --cor-perigo: #ef4444;
+  --cor-perigo-hover: #dc2626;
+  --cor-sucesso: #059669;
+
+  /* Fundos suaves para badges/destaques */
+  --fundo-estudos: #fef3c7;
+  --fundo-sono: #ede9fe;
+  --fundo-agua: #cffafe;
+  --fundo-exercicio: #d1fae5;
+  --fundo-streak: #ffe4e6;
+
+  --gradiente-topo: linear-gradient(135deg, #ff6b6b 0%, #ff9f43 45%, #6c5ce7 100%);
+  --raio-card: 20px;
+  --raio-controle: 12px;
+  --transicao: 0.22s ease;
+}
+
+body.tema-escuro {
+  --bg-pagina: #0f172a;
+  --bg-card: #1e293b;
+  --bg-suave: #0b1222;
+  --bg-input: #0f172a;
+  --texto-principal: #f8fafc;
+  --texto-secundario: #cbd5e1;
+  --borda: #334155;
+  --sombra: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --sombra-hover: 0 16px 34px rgba(0, 0, 0, 0.6);
+
+  --fundo-estudos: rgba(245, 158, 11, 0.2);
+  --fundo-sono: rgba(139, 92, 246, 0.22);
+  --fundo-agua: rgba(6, 182, 212, 0.22);
+  --fundo-exercicio: rgba(16, 185, 129, 0.22);
+  --fundo-streak: rgba(244, 63, 94, 0.22);
+
+  --gradiente-topo: linear-gradient(135deg, #db2777 0%, #7c3aed 50%, #0284c7 100%);
+}
+
+/* ==========================================================================
+   RESET E BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background-color: var(--bg-pagina);
+  color: var(--texto-principal);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  background-color: var(--bg-suave);
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: 0 auto;
+}
+
+/* Foco acessível visível */
+:focus-visible {
+  outline: 3px solid var(--cor-estudos);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   CABEÇALHO E NAVEGAÇÃO MULTI-PÁGINA
+   ========================================================================== */
+.cabecalho {
+  background: var(--gradiente-topo);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(108, 92, 231, 0.25);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0 1rem;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.marca-icone {
+  font-size: 2.2rem;
+  background: rgba(255, 255, 255, 0.22);
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+}
+
+.marca h1 {
+  font-size: 1.55rem;
+  margin-bottom: 0.1rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: 0.92rem;
+  opacity: 0.94;
+}
+
+.cabecalho-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badge-data {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.btn-tema {
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform var(--transicao), background-color var(--transicao);
+}
+
+.btn-tema:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: translateY(-2px);
+}
+
+.navegacao {
+  background: rgba(15, 23, 42, 0.16);
+  padding: 0.65rem 0;
+}
+
+.nav-lista {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--transicao), transform var(--transicao), color var(--transicao);
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+}
+
+.nav-btn.ativo {
+  background: #ffffff;
+  color: var(--cor-primaria);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+/* ==========================================================================
+   CONTEÚDO PRINCIPAL E ALTERNÂNCIA DE PÁGINAS
+   ========================================================================== */
+.conteudo-principal {
+  flex: 1;
+  padding: 1.8rem 0 3rem;
+}
+
+.pagina {
+  display: none;
+  animation: aparecer 0.28s ease;
+}
+
+.pagina.ativa {
+  display: block;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   KPIS COLORIDOS
+   ========================================================================== */
+.grade-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  border-radius: var(--raio-card);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--sombra);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-left: 6px solid var(--cor-primaria);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-hover);
+}
+
+.kpi-streak {
+  border-left-color: var(--cor-streak);
+}
+
+.kpi-equilibrio {
+  border-left-color: var(--cor-estudos);
+}
+
+.kpi-agua {
+  border-left-color: var(--cor-agua);
+}
+
+.kpi-total {
+  border-left-color: var(--cor-exercicio);
+}
+
+.kpi-emoji {
+  font-size: 2rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-suave);
+}
+
+.kpi-rotulo {
+  font-size: 0.84rem;
+  color: var(--texto-secundario);
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.kpi-valor {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.1rem;
+}
+
+.kpi-extra {
+  font-size: 0.8rem;
+  color: var(--texto-secundario);
+  margin: 0;
+}
+
+/* ==========================================================================
+   PAINÉIS, FORMULÁRIOS E BOTÕES
+   ========================================================================== */
+.grade-diario {
+  display: grid;
+  grid-template-columns: minmax(310px, 410px) 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card-painel {
+  background: var(--bg-card);
+  border-radius: var(--raio-card);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borda);
+}
+
+.painel-topo {
+  margin-bottom: 1.25rem;
+}
+
+.painel-topo h2,
+.painel-topo h3 {
+  margin-bottom: 0.25rem;
+}
+
+.painel-desc {
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.painel-topo-flex {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pilula-contador {
+  background: var(--fundo-sono);
+  color: var(--cor-sono);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.grade-campos-dupla {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 0.68rem 0.8rem;
+  border-radius: var(--raio-controle);
+  border: 2px solid var(--borda);
+  background: var(--bg-input);
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo input:hover,
+.campo select:hover {
+  border-color: var(--cor-primaria);
+}
+
+.campo-estudos input:focus-visible { border-color: var(--cor-estudos); }
+.campo-sono input:focus-visible { border-color: var(--cor-sono); }
+.campo-agua input:focus-visible { border-color: var(--cor-agua); }
+.campo-exercicio input:focus-visible { border-color: var(--cor-exercicio); }
+
+.mensagem-feedback {
+  min-height: 1.3rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.mensagem-feedback.erro {
+  color: var(--cor-perigo);
+}
+
+.mensagem-feedback.sucesso {
+  color: var(--cor-sucesso);
+}
+
+.acoes-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: var(--raio-controle);
+  padding: 0.72rem 1.2rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transicao), background-color var(--transicao), opacity var(--transicao);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primario {
+  background: linear-gradient(135deg, #6c5ce7, #ec4899);
+  color: #ffffff;
+  flex: 1;
+}
+
+.btn-primario:hover {
+  opacity: 0.94;
+}
+
+.btn-secundario {
+  background: var(--fundo-estudos);
+  color: #b45309;
+}
+
+body.tema-escuro .btn-secundario {
+  color: #fcd34d;
+}
+
+.btn-contorno {
+  background: transparent;
+  border: 2px solid var(--borda);
+  color: var(--texto-principal);
+  align-self: flex-end;
+}
+
+.btn-contorno:hover {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.btn-perigo {
+  background: var(--cor-perigo);
+  color: #ffffff;
+}
+
+.btn-perigo:hover {
+  background: var(--cor-perigo-hover);
+}
+
+/* ==========================================================================
+   FILTROS E CARDS DINÂMICOS DO HISTÓRICO
+   ========================================================================== */
+.barra-filtros {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-bottom: 1rem;
+  padding: 0.9rem;
+  background: var(--bg-suave);
+  border-radius: 16px;
+}
+
+.lista-registros {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.estado-vazio {
+  text-align: center;
+  padding: 2.2rem 1rem;
+  border: 2px dashed var(--borda);
+  border-radius: 16px;
+  color: var(--texto-secundario);
+}
+
+.card-registro {
+  background: var(--bg-suave);
+  border: 2px solid var(--borda);
+  border-left: 6px solid var(--cor-primaria);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.card-registro:hover {
+  transform: translateY(-2px);
+  border-color: var(--cor-primaria);
+  box-shadow: var(--sombra);
+}
+
+.card-registro.destacado {
+  border-left-color: var(--cor-estudos);
+  background: linear-gradient(90deg, var(--fundo-estudos) 0%, var(--bg-suave) 35%);
+}
+
+.card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.card-data-grupo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.card-data {
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.badge-humor {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--fundo-sono);
+  color: var(--cor-sono);
+}
+
+.badge-pontuacao {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--fundo-exercicio);
+  color: var(--cor-exercicio);
+}
+
+.card-acoes {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.btn-icone {
+  border: 1px solid var(--borda);
+  background: var(--bg-card);
+  color: var(--texto-principal);
+  border-radius: 10px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transicao), transform var(--transicao);
+}
+
+.btn-icone:hover {
+  transform: scale(1.05);
+}
+
+.btn-icone.btn-favoritar.ativo {
+  background: var(--fundo-estudos);
+  border-color: var(--cor-estudos);
+}
+
+.btn-icone.btn-excluir:hover {
+  background: var(--fundo-streak);
+  border-color: var(--cor-perigo);
+  color: var(--cor-perigo);
+}
+
+.card-anotacao {
+  margin-bottom: 0.75rem;
+  font-size: 0.96rem;
+}
+
+.grade-metricas-card {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+}
+
+.pilula-metrica {
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.metrica-estudos { background: var(--fundo-estudos); color: #b45309; }
+.metrica-sono { background: var(--fundo-sono); color: #6d28d9; }
+.metrica-agua { background: var(--fundo-agua); color: #0e7490; }
+.metrica-exercicio { background: var(--fundo-exercicio); color: #047857; }
+
+body.tema-escuro .metrica-estudos { color: #fcd34d; }
+body.tema-escuro .metrica-sono { color: #c4b5fd; }
+body.tema-escuro .metrica-agua { color: #67e8f9; }
+body.tema-escuro .metrica-exercicio { color: #6ee7b7; }
+
+/* Painel expansível ao clicar no card (demonstra stopPropagation!) */
+.card-detalhes {
+  display: none;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--borda);
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+}
+
+.card-registro.expandido .card-detalhes {
+  display: block;
+}
+
+/* ==========================================================================
+   PÁGINA 2: ESTATÍSTICAS SEMANAIS
+   ========================================================================== */
+.semana-calendario-box {
+  background: var(--bg-suave);
+  border-radius: 16px;
+  padding: 1.1rem;
+  margin-bottom: 1.4rem;
+}
+
+.semana-calendario-box h3 {
+  font-size: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.grade-7dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.65rem;
+}
+
+.dia-bolinha {
+  background: var(--bg-card);
+  border: 2px solid var(--borda);
+  border-radius: 14px;
+  padding: 0.65rem 0.4rem;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.dia-bolinha.concluido {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #ffffff;
+  border-color: transparent;
+  font-weight: 800;
+}
+
+.dia-bolinha-nome {
+  display: block;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+
+.dia-bolinha-num {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0.15rem 0;
+}
+
+.grade-medias {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.card-media {
+  background: var(--bg-suave);
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  border-top: 5px solid var(--cor-primaria);
+}
+
+.media-estudos { border-top-color: var(--cor-estudos); }
+.media-sono { border-top-color: var(--cor-sono); }
+.media-agua { border-top-color: var(--cor-agua); }
+.media-exercicio { border-top-color: var(--cor-exercicio); }
+
+.media-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.media-topo h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.media-numero {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.card-media progress {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: none;
+  background-color: var(--borda);
+  margin-bottom: 0.45rem;
+}
+
+.media-estudos progress { accent-color: var(--cor-estudos); }
+.media-sono progress { accent-color: var(--cor-sono); }
+.media-agua progress { accent-color: var(--cor-agua); }
+.media-exercicio progress { accent-color: var(--cor-exercicio); }
+
+.media-detalhe {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--texto-secundario);
+}
+
+.grade-diagnostico {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.box-destaque {
+  border-radius: 16px;
+  padding: 1.15rem;
+  background: var(--bg-suave);
+  border: 1px solid var(--borda);
+}
+
+.box-melhor { border-left: 5px solid var(--cor-exercicio); }
+.box-atencao { border-left: 5px solid var(--cor-streak); }
+.box-dica { border-left: 5px solid var(--cor-primaria); }
+
+.destaque-valor {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.destaque-texto {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   PÁGINA 3: METAS & GUIA | PÁGINA 4: SOBRE
+   ========================================================================== */
+.grade-metas-pagina {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.grade-guia {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+
+.card-guia {
+  border-radius: 14px;
+  padding: 1rem;
+  background: var(--bg-suave);
+  border-left: 5px solid var(--cor-primaria);
+}
+
+.card-guia h4 {
+  margin-bottom: 0.35rem;
+}
+
+.card-guia p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+}
+
+.guia-estudos { border-left-color: var(--cor-estudos); }
+.guia-sono { border-left-color: var(--cor-sono); }
+.guia-agua { border-left-color: var(--cor-agua); }
+.guia-exercicio { border-left-color: var(--cor-exercicio); }
+
+.grade-sobre {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-sobre {
+  background: var(--bg-suave);
+  padding: 1.2rem;
+  border-radius: 16px;
+  border-top: 5px solid var(--cor-primaria);
+}
+
+.sobre-frente-a { border-top-color: var(--cor-streak); }
+.sobre-frente-b { border-top-color: var(--cor-agua); }
+.sobre-frente-c { border-top-color: var(--cor-exercicio); }
+
+.zona-perigo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.15rem;
+  border-radius: 16px;
+  background: var(--fundo-streak);
+  border: 2px solid var(--cor-perigo);
+}
+
+.zona-perigo h3 {
+  margin-bottom: 0.2rem;
+}
+
+.zona-perigo p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.rodape {
+  background: var(--bg-card);
+  border-top: 1px solid var(--borda);
+  padding: 1.25rem 0;
+  color: var(--texto-secundario);
+  font-size: 0.88rem;
+}
+
+.rodape-conteudo {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (TELAS ESTREITAS)
+   ========================================================================== */
+@media (max-width: 980px) {
+  .grade-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-diario,
+  .grade-metas-pagina,
+  .grade-diagnostico,
+  .grade-sobre {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .grade-kpis,
+  .grade-campos-dupla,
+  .grade-medias,
+  .grade-guia,
+  .barra-filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-metricas-card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-7dias {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

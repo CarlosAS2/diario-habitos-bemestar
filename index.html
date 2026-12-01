@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equilíbrio 3º Ano — Diário de Hábitos e Bem-Estar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <div class="marca">
+        <span class="marca-icone" aria-hidden="true">🌈</span>
+        <div>
+          <h1>Equilíbrio 3º Ano</h1>
+          <p class="subtitulo">Diário de Hábitos e Bem-Estar • Grupo 04</p>
+        </div>
+      </div>
+
+      <div class="cabecalho-acoes">
+        <span id="badge-hoje" class="badge-data" aria-live="polite"></span>
+        <button
+          id="btn-tema"
+          class="btn-tema"
+          type="button"
+          aria-pressed="false"
+          aria-label="Alternar entre tema claro e tema escuro"
+        >
+          <span aria-hidden="true">🌙</span> Tema Escuro
+        </button>
+      </div>
+    </div>
+
+    <nav class="navegacao" aria-label="Navegação principal do aplicativo">
+      <div class="container nav-lista" id="menu-paginas">
+        <button type="button" class="nav-btn ativo" data-pagina="diario">
+          <span aria-hidden="true">📝</span> Diário
+        </button>
+        <button type="button" class="nav-btn" data-pagina="estatisticas">
+          <span aria-hidden="true">📊</span> Média Semanal
+        </button>
+        <button type="button" class="nav-btn" data-pagina="metas">
+          <span aria-hidden="true">🎯</span> Metas &amp; Guia
+        </button>
+        <button type="button" class="nav-btn" data-pagina="sobre">
+          <span aria-hidden="true">💡</span> Sobre o Projeto
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container conteudo-principal">
+    <!-- ==================== PÁGINA 1: DIÁRIO ==================== -->
+    <section id="pagina-diario" class="pagina ativa" aria-labelledby="titulo-diario">
+      <h2 id="titulo-diario" class="sr-only">Diário de Hábitos</h2>
+
+      <!-- Cartões de Resumo Rápido -->
+      <section class="grade-kpis" aria-label="Indicadores rápidos de bem-estar">
+        <article class="kpi-card kpi-streak">
+          <span class="kpi-emoji" aria-hidden="true">🔥</span>
+          <div>
+            <p class="kpi-rotulo">Sequência Atual</p>
+            <p class="kpi-valor" id="kpi-sequencia">0 dias</p>
+            <p class="kpi-extra" id="kpi-recorde">Recorde: 0 dias</p>
+          </div>
+        </article>
+
+        <article class="kpi-card kpi-equilibrio">
+          <span class="kpi-emoji" aria-hidden="true">⭐</span>
+          <div>
+            <p class="kpi-rotulo">Equilíbrio (7 dias)</p>
+            <p class="kpi-valor" id="kpi-equilibrio">0%</p>
+            <p class="kpi-extra" id="kpi-status-equilibrio">Comece hoje!</p>
+          </div>
+        </article>
+
+        <article class="kpi-card kpi-agua">
+          <span class="kpi-emoji" aria-hidden="true">💧</span>
+          <div>
+            <p class="kpi-rotulo">Média de Água</p>
+            <p class="kpi-valor" id="kpi-agua">0,0 L</p>
+            <p class="kpi-extra">Últimos 7 dias</p>
+          </div>
+        </article>
+
+        <article class="kpi-card kpi-total">
+          <span class="kpi-emoji" aria-hidden="true">📅</span>
+          <div>
+            <p class="kpi-rotulo">Total de Registros</p>
+            <p class="kpi-valor" id="kpi-total">0</p>
+            <p class="kpi-extra" id="kpi-hoje-status">Sem lançamento hoje</p>
+          </div>
+        </article>
+      </section>
+
+      <div class="grade-diario">
+        <!-- Formulário de Lançamento Diário -->
+        <section class="card-painel" aria-labelledby="titulo-formulario">
+          <div class="painel-topo">
+            <h3 id="titulo-formulario">✨ Novo Lançamento Diário</h3>
+            <p class="painel-desc">Registre seus hábitos na reta final do 3º ano.</p>
+          </div>
+
+          <form id="form-habito" class="formulario" novalidate>
+            <div class="grade-campos-dupla">
+              <div class="campo">
+                <label for="input-data">Data do registro</label>
+                <input id="input-data" name="data" type="date" required>
+              </div>
+
+              <div class="campo">
+                <label for="input-humor">Como você se sentiu?</label>
+                <select id="input-humor" name="humor" required>
+                  <option value="Energizado">🚀 Energizado</option>
+                  <option value="Equilibrado" selected>😊 Equilibrado</option>
+                  <option value="Cansado">😴 Cansado</option>
+                  <option value="Estressado">😵‍💫 Estressado</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grade-campos-dupla">
+              <div class="campo campo-estudos">
+                <label for="input-estudos">📚 Estudos (horas)</label>
+                <input
+                  id="input-estudos"
+                  name="estudos"
+                  type="number"
+                  min="0"
+                  max="16"
+                  step="0.5"
+                  placeholder="Ex.: 4.5"
+                  required
+                >
+              </div>
+
+              <div class="campo campo-sono">
+                <label for="input-sono">🌙 Sono (horas)</label>
+                <input
+                  id="input-sono"
+                  name="sono"
+                  type="number"
+                  min="0"
+                  max="16"
+                  step="0.5"
+                  placeholder="Ex.: 7.5"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="grade-campos-dupla">
+              <div class="campo campo-agua">
+                <label for="input-agua">💧 Hidratação (litros)</label>
+                <input
+                  id="input-agua"
+                  name="agua"
+                  type="number"
+                  min="0"
+                  max="8"
+                  step="0.1"
+                  placeholder="Ex.: 2.5"
+                  required
+                >
+              </div>
+
+              <div class="campo campo-exercicio">
+                <label for="input-exercicio">🏃 Exercício (minutos)</label>
+                <input
+                  id="input-exercicio"
+                  name="exercicio"
+                  type="number"
+                  min="0"
+                  max="300"
+                  step="5"
+                  placeholder="Ex.: 40"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="input-anotacao">📝 Resumo do dia (mínimo 3 caracteres)</label>
+              <input
+                id="input-anotacao"
+                name="anotacao"
+                type="text"
+                maxlength="140"
+                placeholder="Ex.: Fiz redação do ENEM e caminhei no fim da tarde"
+                required
+              >
+            </div>
+
+            <p id="mensagem-form" class="mensagem-feedback" role="status" aria-live="polite"></p>
+
+            <div class="acoes-form">
+              <button type="submit" class="btn btn-primario">
+                Salvar Registro
+              </button>
+              <button type="button" id="btn-exemplos" class="btn btn-secundario">
+                Carregar 5 Exemplos
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Lista e Filtros (Delegação de Eventos + stopPropagation) -->
+        <section id="secao-historico" class="card-painel" aria-labelledby="titulo-historico">
+          <div class="painel-topo painel-topo-flex">
+            <div>
+              <h3 id="titulo-historico">📖 Histórico de Hábitos</h3>
+              <p class="painel-desc">
+                Clique em um card para expandir detalhes. Os botões de ação usam
+                <code>stopPropagation()</code>.
+              </p>
+            </div>
+            <span id="contador-exibidos" class="pilula-contador" aria-live="polite">0 itens</span>
+          </div>
+
+          <div class="barra-filtros">
+            <div class="campo campo-busca">
+              <label for="campo-busca">Buscar por anotação ou data (Esc limpa)</label>
+              <input
+                id="campo-busca"
+                type="search"
+                placeholder="Ex.: redação, caminhada, 12/2026..."
+              >
+            </div>
+
+            <div class="campo campo-filtro">
+              <label for="filtro-humor">Filtrar por humor</label>
+              <select id="filtro-humor">
+                <option value="todos">Todos os registros</option>
+                <option value="destaques">⭐ Somente destaques</option>
+                <option value="Energizado">🚀 Energizado</option>
+                <option value="Equilibrado">😊 Equilibrado</option>
+                <option value="Cansado">😴 Cansado</option>
+                <option value="Estressado">😵‍💫 Estressado</option>
+              </select>
+            </div>
+
+            <button type="button" id="btn-limpar-filtros" class="btn btn-contorno">
+              Limpar filtros
+            </button>
+          </div>
+
+          <p id="status-lista" class="mensagem-feedback" aria-live="polite"></p>
+
+          <!-- Área vazia para renderização dinâmica via função-componente -->
+          <div id="lista-registros" class="lista-registros" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 2: MÉDIA SEMANAL ==================== -->
+    <section id="pagina-estatisticas" class="pagina" aria-labelledby="titulo-estatisticas">
+      <div class="card-painel">
+        <div class="painel-topo">
+          <h2 id="titulo-estatisticas">📊 Média Semanal (Últimos 7 Dias)</h2>
+          <p class="painel-desc">
+            Acompanhe sua constância diária e compare suas médias reais com suas metas.
+          </p>
+        </div>
+
+        <!-- Linha dos 7 dias -->
+        <div class="semana-calendario-box">
+          <h3>Constância nos últimos 7 dias</h3>
+          <div id="calendario-7dias" class="grade-7dias" aria-live="polite"></div>
+        </div>
+
+        <!-- Barras de média semanal com <progress> semântico -->
+        <div class="grade-medias">
+          <article class="card-media media-estudos">
+            <div class="media-topo">
+              <h3>📚 Estudos</h3>
+              <span id="media-estudos-valor" class="media-numero">0,0 h/dia</span>
+            </div>
+            <progress id="progresso-estudos" value="0" max="100"></progress>
+            <p id="media-estudos-meta" class="media-detalhe">Meta: 4,0 h/dia</p>
+          </article>
+
+          <article class="card-media media-sono">
+            <div class="media-topo">
+              <h3>🌙 Sono</h3>
+              <span id="media-sono-valor" class="media-numero">0,0 h/dia</span>
+            </div>
+            <progress id="progresso-sono" value="0" max="100"></progress>
+            <p id="media-sono-meta" class="media-detalhe">Meta: 8,0 h/dia</p>
+          </article>
+
+          <article class="card-media media-agua">
+            <div class="media-topo">
+              <h3>💧 Hidratação</h3>
+              <span id="media-agua-valor" class="media-numero">0,0 L/dia</span>
+            </div>
+            <progress id="progresso-agua" value="0" max="100"></progress>
+            <p id="media-agua-meta" class="media-detalhe">Meta: 2,5 L/dia</p>
+          </article>
+
+          <article class="card-media media-exercicio">
+            <div class="media-topo">
+              <h3>🏃 Exercício</h3>
+              <span id="media-exercicio-valor" class="media-numero">0 min/dia</span>
+            </div>
+            <progress id="progresso-exercicio" value="0" max="100"></progress>
+            <p id="media-exercicio-meta" class="media-detalhe">Meta: 30 min/dia</p>
+          </article>
+        </div>
+
+        <!-- Extremos e Diagnóstico -->
+        <div class="grade-diagnostico">
+          <article class="box-destaque box-melhor">
+            <h3>🏆 Melhor Equilíbrio da Semana</h3>
+            <p id="texto-melhor-dia" class="destaque-valor">Sem dados ainda</p>
+          </article>
+
+          <article class="box-destaque box-atencao">
+            <h3>🧭 Ponto de Atenção</h3>
+            <p id="texto-menor-dia" class="destaque-valor">Sem dados ainda</p>
+          </article>
+
+          <article class="box-destaque box-dica">
+            <h3>💬 Diagnóstico Automático</h3>
+            <p id="texto-diagnostico" class="destaque-texto">
+              Adicione seus primeiros lançamentos no Diário para receber uma análise personalizada.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 3: METAS & GUIA ==================== -->
+    <section id="pagina-metas" class="pagina" aria-labelledby="titulo-metas">
+      <div class="grade-metas-pagina">
+        <section class="card-painel">
+          <div class="painel-topo">
+            <h2 id="titulo-metas">🎯 Personalizar Metas Diárias</h2>
+            <p class="painel-desc">
+              Suas metas ficam salvas no <code>localStorage</code> e ajustam o cálculo do índice de equilíbrio.
+            </p>
+          </div>
+
+          <form id="form-metas" class="formulario" novalidate>
+            <div class="grade-campos-dupla">
+              <div class="campo campo-estudos">
+                <label for="meta-estudos">📚 Meta de Estudos (horas/dia)</label>
+                <input id="meta-estudos" type="number" min="0.5" max="14" step="0.5" required>
+              </div>
+
+              <div class="campo campo-sono">
+                <label for="meta-sono">🌙 Meta de Sono (horas/noite)</label>
+                <input id="meta-sono" type="number" min="4" max="12" step="0.5" required>
+              </div>
+            </div>
+
+            <div class="grade-campos-dupla">
+              <div class="campo campo-agua">
+                <label for="meta-agua">💧 Meta de Hidratação (litros/dia)</label>
+                <input id="meta-agua" type="number" min="0.5" max="6" step="0.1" required>
+              </div>
+
+              <div class="campo campo-exercicio">
+                <label for="meta-exercicio">🏃 Meta de Exercício (min/dia)</label>
+                <input id="meta-exercicio" type="number" min="10" max="180" step="5" required>
+              </div>
+            </div>
+
+            <p id="mensagem-metas" class="mensagem-feedback" role="status" aria-live="polite"></p>
+
+            <div class="acoes-form">
+              <button type="submit" class="btn btn-primario">Salvar Metas</button>
+              <button type="button" id="btn-metas-padrao" class="btn btn-secundario">
+                Restaurar Padrão
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card-painel">
+          <div class="painel-topo">
+            <h3>🌟 Guia de Equilíbrio na Reta Final</h3>
+            <p class="painel-desc">Estratégias práticas para o 3º ano e preparação para o ENEM.</p>
+          </div>
+
+          <div class="grade-guia">
+            <article class="card-guia guia-estudos">
+              <h4>📚 Estudos com Foco</h4>
+              <p>Use blocos de 50 min com pausas de 10 min. Revisar com constância rende mais do que virar a noite.</p>
+            </article>
+
+            <article class="card-guia guia-sono">
+              <h4>🌙 Sono e Memória</h4>
+              <p>Dormir de 7h a 8h consolida o que foi estudado no dia. Evite telas 30 minutos antes de deitar.</p>
+            </article>
+
+            <article class="card-guia guia-agua">
+              <h4>💧 Hidratação no Sertão</h4>
+              <p>No clima quente de Cajazeiras, mantenha uma garrafa na mesa de estudos e mire entre 2,5 L e 3,0 L por dia.</p>
+            </article>
+
+            <article class="card-guia guia-exercicio">
+              <h4>🏃 Movimento Diário</h4>
+              <p>30 minutos de caminhada, esportes ou alongamento reduzem a ansiedade e melhoram a concentração.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 4: SOBRE O PROJETO ==================== -->
+    <section id="pagina-sobre" class="pagina" aria-labelledby="titulo-sobre">
+      <div class="card-painel">
+        <div class="painel-topo">
+          <h2 id="titulo-sobre">💡 Sobre o Projeto — Grupo 04</h2>
+          <p class="painel-desc">
+            Algoritmos e Programação Web (ALGW) • Técnico em Informática 3º Ano • IF Sertão Paraibano — Campus Cajazeiras.
+          </p>
+        </div>
+
+        <div class="grade-sobre">
+          <article class="card-sobre sobre-frente-a">
+            <h3>🎨 Frente A — Interface e Componentes</h3>
+            <p>HTML5 semântico, CSS3 colorido e responsivo com variáveis e tema claro/escuro, acessibilidade e função-componente protegida contra XSS.</p>
+          </article>
+
+          <article class="card-sobre sobre-frente-b">
+            <h3>🧮 Frente B — Dados e Regras de Negócio</h3>
+            <p>Validação com <code>String</code>, cálculos com <code>Number</code> e <code>Math</code>, sequência e média semanal com <code>Date</code> local e métodos de <code>Array</code>.</p>
+          </article>
+
+          <article class="card-sobre sobre-frente-c">
+            <h3>⚡ Frente C — Eventos e Persistência</h3>
+            <p>Eventos com <code>addEventListener</code>, <code>preventDefault()</code>, busca em tempo real, delegação, <code>stopPropagation()</code> e <code>localStorage</code> com JSON.</p>
+          </article>
+        </div>
+
+        <div class="zona-perigo">
+          <div>
+            <h3>🧹 Gerenciamento de Dados Locais</h3>
+            <p>Limpe todos os lançamentos salvos neste navegador quando quiser reiniciar os testes.</p>
+          </div>
+          <button type="button" id="btn-limpar-tudo" class="btn btn-perigo">
+            Apagar Todos os Registros
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <p><strong>Grupo 04</strong> — Diário de Hábitos e Bem-Estar • IF Sertão Paraibano (Campus Cajazeiras)</p>
+      <p>Feito com HTML5, CSS3 e JavaScript puro • Dados salvos localmente no navegador.</p>
+    </div>
+  </footer>
+</body>
+</html>
