@@ -1,4 +1,4 @@
-# 🌈 Equilíbrio 3º Ano — Diário de Hábitos e Bem-Estar (Sou Carlos Antônio e fiz o site sozinho).
+# 🌈 Equilíbrio 3º Ano — Diário de Hábitos e Bem-Estar 
 
 Microaplicativo web interativo desenvolvido em **HTML5, CSS3 e JavaScript puro** para a disciplina de **Informática Aplicada a Web** — 3º Ano Técnico em Informática — IF Sertão Paraibano (Campus Cajazeiras).
 
