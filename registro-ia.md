@@ -1,11 +1,11 @@
-# Diário de Prompts — Grupo 04 (Diário de Hábitos e Bem-Estar)
+# Diário de Prompts — Grupo 04 (Diário de Hábitos e Bem-Estar) (Essa parte foi feita pelo GEMINI, apenas para explicação).
 
-**Disciplina:** Informática Aplicada a Web — 3º Ano Técnico em Informática  
-**Instituição:** IF Sertão Paraibano — Campus Cajazeiras  
+**Disciplina:** Informática Aplicada a Web — 3º INTIN  
+**Instituição:** IFPB — Campus Cajazeiras  
 **Integrantes:**
 - Integrante 1 (Frente A — Interface e Componentes): Carlos Antônio Abreu de Oliveira
-- Integrante 2 (Frente B — Dados e Regras de Negócio): Carlos André de Sousa Júnior
-- Integrante 3 (Frente C — Eventos e Persistência): Jéssica Esteffany Olimpio Simão Medeiros
+- Integrante 2 (Frente B — Dados e Regras de Negócio): Carlos Antônio Abreu de Oliveira
+- Integrante 3 (Frente C — Eventos e Persistência): Carlos Antônio Abreu de Oliveira (sim, fiz tudo).
 
 ---
 
